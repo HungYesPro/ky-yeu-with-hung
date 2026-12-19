@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kỷ yếu with Hưng</title>
+<meta name="description" content="Trang kỷ yếu của lớp: thành viên, kỷ niệm, ảnh và sổ lưu bút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F7FB; --line:#C4D5EC; --ink:#14213D; --blue:#1F4FB4; --phuong:#D6342C; --soft:#E4ECF7;
+  --hand:"Dancing Script","Segoe Script",cursive; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0F1830; --line:#26385E; --ink:#E8EEFA; --blue:#8DB0FF; --phuong:#FF6B5E; --soft:#17244A}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:400 1rem/1.7 var(--sans);color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);}
+:focus-visible{outline:3px solid var(--phuong);outline-offset:3px}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 0 56px;position:relative}
+/* lề đỏ như vở học sinh */
+body::before{content:"";position:fixed;inset:0 auto 0 36px;width:2px;background:var(--phuong);opacity:.55;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--phuong)}
+header.hero{padding:72px 0 56px}
+.hero .hand{font:700 clamp(1.6rem,4vw,2.2rem)/1 var(--hand);color:var(--phuong);margin:0 0 6px;transform:rotate(-2deg);display:inline-block}
+.hero h1{font:700 clamp(2.4rem,9vw,5.2rem)/1.05 var(--sans);margin:0;letter-spacing:-.02em}
+.hero p{max-width:46ch;margin:20px 0 0;font-size:1.1rem}
+section{padding:48px 0}
+h2{font:700 1.9rem/1.2 var(--sans);margin:0 0 6px}
+h2+p{margin:0 0 28px}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.member{background:var(--paper);border:2px solid var(--ink);padding:14px;box-shadow:4px 4px 0 var(--blue)}
+.member:nth-child(3n+2){transform:rotate(1deg)}.member:nth-child(3n){transform:rotate(-1deg)}
+.avatar{aspect-ratio:1;display:grid;place-items:center;background:var(--soft);font:700 2.6rem var(--hand);color:var(--blue);margin-bottom:10px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.member b{display:block}.member span{font-size:.9rem;opacity:.8}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px dashed var(--phuong)}
+.timeline li{position:relative;padding:0 0 28px 28px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--phuong)}
+.timeline time{font:700 1.4rem var(--hand);color:var(--phuong)}
+.timeline h3{margin:0;font-size:1.1rem}.timeline p{margin:4px 0 0;max-width:60ch}
+.gallery{columns:3 200px;column-gap:14px}
+.gallery figure{margin:0 0 14px;break-inside:avoid;background:#fff;padding:10px 10px 6px;border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.gallery .ph{background:var(--soft);display:grid;place-items:center;color:var(--blue);min-height:150px;font-size:.9rem;text-align:center;padding:10px}
+.gallery img{width:100%;display:block}
+.gallery figcaption{font:600 1.15rem var(--hand);color:#14213D;padding-top:6px}
+form{display:grid;gap:12px;max-width:520px;margin-bottom:32px}
+label{font-weight:500}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:10px 12px;border-radius:0}
+textarea{min-height:100px;resize:vertical}
+button{font:700 1rem var(--sans);justify-self:start;cursor:pointer;background:var(--phuong);color:#fff;border:2px solid var(--ink);padding:10px 22px;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.note{background:var(--soft);padding:14px 16px;border-left:4px solid var(--blue)}
+.note p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note cite{font:600 1.2rem var(--hand);font-style:normal;color:var(--phuong)}
+.empty{opacity:.8}
+footer{padding:32px 0 60px;border-top:2px solid var(--line);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav aria-label="Mục lục"><div class="wrap">
+  <a href="#lop">Lớp mình</a><a href="#ky-niem">Kỷ niệm</a><a href="#anh">Ảnh</a><a href="#luu-but">Sổ lưu bút</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="hand">Mùa phượng cuối cấp</p>
+    <h1>Kỷ yếu<br>with Hưng</h1>
+    <p>Trường THPT Tên Trường. Ba năm ngồi chung một lớp, đây là chỗ để giữ lại tên, ảnh và lời nhắn của nhau.</p>
+  </header>
+
+  <section id="lop">
+    <h2>Lớp mình</h2>
+    <p>Mọi người trong lớp, theo thứ tự sổ điểm danh.</p>
+    <div class="members" id="members"></div>
+  </section>
+
+  <section id="ky-niem">
+    <h2>Những mốc nhớ nhất</h2>
+    <p>Từ ngày nhận lớp đến ngày chia tay.</p>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="anh">
+    <h2>Ảnh của lớp</h2>
+    <p>Thay các ô trống bằng ảnh thật trong thư mục <code>images/</code>.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="luu-but">
+    <h2>Sổ lưu bút</h2>
+    <p>Viết vài dòng cho lớp. Lời nhắn lưu trên trình duyệt của bạn; muốn mọi người cùng thấy, hãy thêm vào danh sách <code>NOTES</code> trong code.</p>
+    <form id="form">
+      <div><label for="name">Tên của bạn</label><input id="name" required maxlength="40" autocomplete="name"></div>
+      <div><label for="msg">Lời nhắn</label><textarea id="msg" required maxlength="400"></textarea></div>
+      <button type="submit">Gửi lời nhắn</button>
+    </form>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Làm bởi Hưng cùng lớp 12A1. Đăng bằng GitHub Pages.</div></footer>
+
+<script>
+/* ===== SỬA NỘI DUNG Ở ĐÂY ===== */
+const MEMBERS = [
+  {name:"Nguyễn Văn Hưng", role:"Người làm trang web", photo:""},
+  {name:"Trần Thị Mai", role:"Lớp trưởng", photo:""},
+  {name:"Lê Quốc Bảo", role:"Lớp phó học tập", photo:""},
+  {name:"Phạm Ngọc Anh", role:"Bí thư", photo:""},
+  {name:"Vũ Minh Khang", role:"Thủ quỹ", photo:""},
+  {name:"Đỗ Thu Hà", role:"Tổ trưởng tổ 1", photo:""}
+];
+const MOMENTS = [
+  {when:"9/2023", title:"Ngày đầu vào lớp 10", text:"Chưa ai biết tên ai, cả lớp ngồi im như tờ."},
+  {when:"11/2024", title:"Hội thao lớp 11", text:"Thua chung kết kéo co nhưng cười nhiều nhất."},
+  {when:"3/2026", title:"Thi thử đại học", text:"Cả lớp ở lại lớp đến tối để ôn cùng nhau."},
+  {when:"5/2026", title:"Ngày bế giảng", text:"Phượng nở đỏ cả sân trường."}
+];
+const PHOTOS = [
+  {src:"", cap:"Ngày đầu tiên"}, {src:"", cap:"Giờ ra chơi"},
+  {src:"", cap:"Hội thao"}, {src:"", cap:"Chụp kỷ yếu"}, {src:"", cap:"Buổi chia tay"}
+];
+const NOTES = [
+  {name:"Cô chủ nhiệm", msg:"Chúc cả lớp vững bước. Cô luôn tự hào về các em."}
+];
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
+
+MEMBERS.forEach(m=>{
+  const d=el("div","member"), a=el("div","avatar");
+  if(m.photo){const i=el("img");i.src=m.photo;i.alt=m.name;a.appendChild(i)}else a.textContent=m.name.trim().split(/\s+/).pop().charAt(0);
+  d.append(a, el("b",null,m.name), el("span",null,m.role));
+  $("members").appendChild(d);
+});
+
+MOMENTS.forEach(m=>{
+  const li=el("li"), t=el("time",null,m.when); t.setAttribute("datetime",m.when);
+  li.append(t, el("h3",null,m.title), el("p",null,m.text));
+  $("timeline").appendChild(li);
+});
+
+PHOTOS.forEach(p=>{
+  const f=el("figure");
+  if(p.src){const i=el("img");i.src=p.src;i.alt=p.cap;i.loading="lazy";f.appendChild(i)}
+  else f.appendChild(el("div","ph","Chỗ để ảnh"));
+  f.appendChild(el("figcaption",null,p.cap));
+  $("gallery").appendChild(f);
+});
+
+const KEY="ky-yeu-12a1-luu-but";
+function saved(){ try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []} }
+function renderNotes(){
+  const box=$("notes"); box.textContent="";
+  const all=[...NOTES, ...saved()];
+  if(!all.length){box.appendChild(el("p","empty","Chưa có lời nhắn nào. Hãy là người viết đầu tiên."));return}
+  all.forEach(n=>{
+    const d=el("div","note");
+    d.append(el("p",null,n.msg), el("cite",null,n.name));
+    box.appendChild(d);
+  });
+}
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const list=saved();
+  list.push({name:$("name").value.trim(), msg:$("msg").value.trim()});
+  try{localStorage.setItem(KEY,JSON.stringify(list))}catch(err){}
+  e.target.reset(); renderNotes();
+});
+renderNotes();
+</script>
+</body>
+</html>
